@@ -84,9 +84,7 @@ jobs:
         id: unity-path
         timeout-minutes: 5
         run: |
-          HUB_PATH="/Applications/Unity Hub.app/Contents/MacOS/Unity Hub"
-          PROJECT_VERSIONS=$("$HUB_PATH" -- --headless editors -i)
-          PROJECT_PATH="$(echo "$PROJECT_VERSIONS" | grep "${{ steps.unity-get-version.outputs.version }}" | rev | cut -d\  -f1 | rev)/Contents/MacOS/Unity"
+          PROJECT_PATH="$(echo unity editors -i | grep "${{ steps.unity-get-version.outputs.version }}" | rev | cut -f4)"
           echo $PROJECT_PATH
           echo "::set-output name=unity_path::$PROJECT_PATH"
 
@@ -109,7 +107,7 @@ jobs:
       - name: Build ${{ matrix.platform }} project
         continue-on-error: true
         run: |
-           ${{ steps.unity-path.outputs.unity_path }} -batchmode -nographics -projectPath ./${{ matrix.platform }} -buildTarget Android -executeMethod ScaryBeasties.BuildSettings.Builder.BuildSettings.CommandLineBuild -platform ${{ matrix.platform }} -development ${{ inputs.development_build }} -bundle_id ${{ inputs.bundle_id }} -project_name ${{ github.event.repository.name }} -addressables_profile 'Default' -build_number ${{ steps.version_code.outputs.code }} -build_number_offset '0' -customBuildPath ${{ inputs.build_aab_bundle == 'true' && 'Build/Android/Android.aab' || 'Build/Android/Android.apk' }} -app_bundles ${{ inputs.build_aab_bundle }} -SPLIT_APK ${{ inputs.build_obb_bundle}}
+           unity build ./${{ matrix.platform }} --target Android --execute-method ScaryBeasties.BuildSettings.Builder.BuildSettings.CommandLineBuild --args "-platform ${{ matrix.platform }} -development ${{ inputs.development_build }} -bundle_id ${{ inputs.bundle_id }} -project_name ${{ github.event.repository.name }} -addressables_profile 'Default' -build_number ${{ steps.version_code.outputs.code }} -build_number_offset ${{ inputs.offset_version_number }} -customBuildPath ${{ inputs.build_aab_bundle == 'true' && 'Build/Android/Android.aab' || 'Build/Android/Android.apk' }} -app_bundles ${{ inputs.build_aab_bundle }} -SPLIT_APK ${{ inputs.build_obb_bundle}"          
 
       - name: LowerCase Matrix Name
         id: toLowerCase
