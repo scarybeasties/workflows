@@ -39,7 +39,7 @@ on:
 jobs:
   buildForMac:
     name: Build ${{ matrix.platform }} Project
-    runs-on: self-hosted
+    runs-on: ${{ inputs.build_platform }}
     strategy:
       fail-fast: false
       matrix:
