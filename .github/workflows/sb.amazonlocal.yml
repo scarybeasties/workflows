@@ -117,16 +117,16 @@ jobs:
 
       - name: Rename apk binary file 
         if: ${{ inputs.build_obb_bundle == 'false' }}
-        run: cp ./${{ matrix.platform }}/build/Android/*.apk ./${{ matrix.platform }}/build/Android/Android.apk || true
+        run: cp ./${{ matrix.platform }}/build/Amazon/*.apk ./${{ matrix.platform }}/build/Amazon/Android.apk || true
       - name: Rename aab binary file 
         if: ${{ inputs.build_aab_bundle == 'true' }}
-        run: cp ./${{ matrix.platform }}/build/Android/*.aab ./${{ matrix.platform }}/build/Android/Android.aab || true
+        run: cp ./${{ matrix.platform }}/build/Amazon/*.aab ./${{ matrix.platform }}/build/Amazon/Android.aab || true
 
       - name: Archive to Github
         uses: actions/upload-artifact@v7
         with:
           name: ${{ github.event.repository.name }}-${{ steps.version_code.outputs.code }}
-          path: ${{ inputs.build_aab_bundle == 'true' && './Amazon/build/Android/Android.aab' || inputs.build_obb_bundle == 'false' && './Amazon/build/Android/Android.apk' || '${{ matrix.platform }}' }}
+          path: ${{ inputs.build_aab_bundle == 'true' && './Amazon/build/Amazon/Android.aab' || inputs.build_obb_bundle == 'false' && './Amazon/build/Amazon/Android.apk' || '${{ matrix.platform }}' }}
 
       - name: Notify Teams
         if: success()
