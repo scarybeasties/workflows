@@ -39,7 +39,7 @@ on:
 jobs:
   buildAllPlatforms:
     name: Build ${{ matrix.platform }} Project
-    runs-on: self-hosted
+    runs-on: ${{ inputs.build_platform }}
     strategy:
       fail-fast: false
       matrix:
@@ -219,7 +219,7 @@ jobs:
           find $BUILD_PATH -type f -name "**.sh" -exec chmod +x {} \;
           cd fastlane
           bundle install
-          bundle exec fastlane ${{ steps.toLowerCase.outputs.lowercase }} BuildSBTestFlight
+          bundle exec fastlane ${{ steps.toLowerCase.outputs.lowercase }} BuildSBTestFlightFast
 
       - name: Cleanup
         continue-on-error: true
